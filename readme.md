@@ -53,7 +53,7 @@ Intermediate CA Creation
 ==============================================================
 
 For each intermediate CA, follow the steps below.
-*Note:* The intermediate CA for VPN materials must be named 'vpn' using the variable in the next step.
+*Note:* The intermediate CA for VPN materials **must be named 'vpn'** using the variable in the next step.
 
 1. Select a name for the Intermediate CA:
 
@@ -130,13 +130,6 @@ Commit that file to this repo at `./materials/<vpnname>-tls-crypt.key`
 
        ./gen-vpn-server.sh <vpnname>
 
-3. Copy the generated files below to the VPN server:
-   * `./materials/root_ca.pem`
-   * `./materials/vpn_intermediate_ca.pem`
-   * `./materials/<vpnname>.vpn.<tld>.pem`
-   * `./materials/<vpnname>.vpn.<tld>-key.pem`
-   * `./materials/<vpnname>-tls-crypt.key`
-
 Run the script for each user that will use this VPN:
 
        ./gen-vpn-client.sh <username> <vpnname>
@@ -146,7 +139,7 @@ Creating a web server certificate:
 
 1. Set the Intermediate CA and hostname:
 
-       INT_CA_NAME='adm' ; HOSTNAME='www.oursite.ex'
+       INT_CA_NAME='adm' ; HOSTNAME='europa.adm.cac'
 
 2. Generate CSR config:
 
@@ -181,7 +174,7 @@ Creating a client certificate:
 
        cat << EOF > ./config/$(echo ${CLIENTNAME}|tr - _)_csr.json
        {
-         "CN": "${ORGNAME} Client Certificate for access.example.net",
+         "CN": "${ORGNAME} Client Certificate for access.cadascode.net",
          "key": {
            "algo": "ecdsa",
            "size": 256
