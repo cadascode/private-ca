@@ -1,0 +1,71 @@
+{
+    "signing": {
+	"default": {
+	    "expiry": "8760h"
+	},
+	"profiles": {
+	    "ocsp": {
+		"usages": [
+		    "digital signature",
+		    "ocsp signing"
+		],
+		"expiry": "8760h"
+	    },
+	    "intermediate_ca": {
+		"usages": [
+		    "signing",
+		    "digital signature",
+		    "key encipherment",
+		    "cert sign",
+		    "crl sign",
+		    "server auth",
+		    "client auth"
+		],
+		"expiry": "8760h",
+		"ca_constraint": {
+		    "is_ca": true,
+		    "max_path_len": 0, 
+		    "max_path_len_zero": true
+		}
+	    },
+	    "client": {
+		"usages": [
+		    "signing",
+		    "key encipherment",
+		    "client auth"
+		],
+		"expiry": "8760h"
+	    },
+	    "host": {
+		"copy_extensions": true,
+		"usages": [
+		    "signing",
+		    "digital signing",
+		    "key encipherment",
+		    "server auth"
+		],
+		"expiry": "8760h"
+	    },
+	    "vpnserver": {
+		"usages": [
+		    "content commitment",
+		    "digital signing",
+		    "key agreement",
+		    "key encipherment",
+		    "server auth"
+		],
+		"expiry": "8760h"
+	    },
+	    "vpnclient": {
+		"usages": [
+		    "content commitment",
+		    "digital signing",
+		    "key agreement",
+		    "key encipherment",
+		    "client auth"
+		],
+		"expiry": "8760h"
+	    }
+	}
+    }
+}
